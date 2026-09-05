@@ -1,4 +1,8 @@
 *
+!pacman_deps
+!code-flags.conf
+!electron-flags.conf
+!spotify-launcher.conf
 !.gitignore
 !quickshell/
 !hypr/
@@ -9,3 +13,6 @@
 !fontconfig/**/*
 !systemd
 !systemd/.gitignore
+!fuzzel
+!fuzzel/.gitignore
+
