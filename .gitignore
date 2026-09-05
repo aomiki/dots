@@ -1,3 +1,6 @@
 *
-!quickshell/
 !.gitignore
+!quickshell/
+!hypr/
+!hypr/**/*
+
