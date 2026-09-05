@@ -7,4 +7,5 @@
 !uwsm/**/*
 !fontconfig
 !fontconfig/**/*
-
+!systemd
+!systemd/.gitignore

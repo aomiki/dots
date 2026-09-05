@@ -1,0 +1,15 @@
+[Unit]
+Description="meow. pretty gif wallpapers"
+PartOf=graphical-session.target
+After=graphical-session.target
+Requires=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+Type=simple
+ExecStart=awww-daemon
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target
+

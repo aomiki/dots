@@ -1,0 +1,15 @@
+[Unit]
+Description="meow. pretty bar"
+PartOf=graphical-session.target
+After=graphical-session.target
+Requires=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+Type=simple
+ExecStart=env QSG_RHI_BACKEND=vulkan quickshell
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target
+
