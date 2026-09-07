@@ -1,33 +1,38 @@
 local mainMod = "SUPER"
 local secondMod = "SHIFT"
 
-hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("runapp kitty --single-instance"))
-hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("runapp --slice background-graphical.slice -- fuzzel"))
-hl.bind(mainMod .. " + " .. secondMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + " .. secondMod .. " + E", hl.dsp.exec_cmd("loginctl lock-session"))
-hl.bind(mainMod .. " + " .. secondMod .. " + Space", hl.dsp.exec_cmd("runapp uuctl"))
+local function keys(...)
+    return table.concat({ ... }, " + ")
+end
 
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+
+hl.bind(keys(mainMod, "Return"), hl.dsp.exec_cmd("runapp kitty --single-instance"))
+hl.bind(keys(mainMod, "Space"), hl.dsp.exec_cmd("runapp --slice background-graphical.slice -- fuzzel"))
+hl.bind(keys(mainMod, secondMod, "Q"), hl.dsp.window.close())
+hl.bind(keys(mainMod, secondMod, "E"), hl.dsp.exec_cmd("loginctl lock-session"))
+hl.bind(keys(mainMod, secondMod, "Space"), hl.dsp.exec_cmd("runapp uuctl"))
+
+hl.bind(keys(mainMod, "V"), hl.dsp.window.float({ action = "toggle" }))
+hl.bind(keys(mainMod, "F"), hl.dsp.window.fullscreen())
 
 -- switch workspaces
 for i = 1,9,1
 do
-    hl.bind(mainMod .. " + " .. i, hl.dsp.focus({ workspace = i }))
+    hl.bind(keys(mainMod, i), hl.dsp.focus({ workspace = i }))
 end
 
 -- move windows across workspaces
 for i = 1,9,1
 do
-    hl.bind(mainMod .. " + " .. secondMod .. " + " .. i, hl.dsp.window.move({ workspace = i }))
+    hl.bind(keys(mainMod, secondMod, i), hl.dsp.window.move({ workspace = i }))
 end
 
 -- scroll through workspaces
-hl.bind(mainMod .. "+ mouse_down", hl.dsp.focus({workspace = "e+1"}), { mouse = true })
-hl.bind(mainMod .. "+ mouse_up", hl.dsp.focus({workspace = "e-1"}), { mouse = true })
+hl.bind(keys(mainMod, "mouse_down"), hl.dsp.focus({workspace = "e+1"}), { mouse = true })
+hl.bind(keys(mainMod, "mouse_up"), hl.dsp.focus({workspace = "e-1"}), { mouse = true })
 
-hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })    -- ALT + LMB: Move a window
-hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })  -- ALT + RMB: Resize a window
+hl.bind(keys(mainMod, "mouse:272"), hl.dsp.window.drag(), { mouse = true })    -- ALT + LMB: Move a window
+hl.bind(keys(mainMod, "mouse:273"), hl.dsp.window.resize(), { mouse = true })  -- ALT + RMB: Resize a window
 
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"))
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
