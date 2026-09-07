@@ -1,0 +1,43 @@
+local mainMod = "SUPER"
+local secondMod = "SHIFT"
+
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("runapp kitty --single-instance"))
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("runapp --slice background-graphical.slice -- fuzzel"))
+hl.bind(mainMod .. " + " .. secondMod .. " + Q", hl.dsp.window.close())
+hl.bind(mainMod .. " + " .. secondMod .. " + E", hl.dsp.exec_cmd("loginctl lock-session"))
+hl.bind(mainMod .. " + " .. secondMod .. " + Space", hl.dsp.exec_cmd("runapp uuctl"))
+
+hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+
+-- switch workspaces
+for i = 1,9,1
+do
+    hl.bind(mainMod .. " + " .. i, hl.dsp.focus({ workspace = i }))
+end
+
+-- move windows across workspaces
+for i = 1,9,1
+do
+    hl.bind(mainMod .. " + " .. secondMod .. " + " .. i, hl.dsp.window.move({ workspace = i }))
+end
+
+-- scroll through workspaces
+hl.bind(mainMod .. "+ mouse_down", hl.dsp.focus({workspace = "e+1"}), { mouse = true })
+hl.bind(mainMod .. "+ mouse_up", hl.dsp.focus({workspace = "e-1"}), { mouse = true })
+
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })    -- ALT + LMB: Move a window
+hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })  -- ALT + RMB: Resize a window
+
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"))
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
+
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play"))
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl pause"))
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
+
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl --device=intel_backlight set 5%-"))
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl --device=intel_backlight set +5%"))
+hl.bind("Print", hl.dsp.exec_cmd("runapp hyprshot -m region --clipboard-only"))

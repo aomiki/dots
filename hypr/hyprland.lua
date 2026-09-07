@@ -1,0 +1,51 @@
+require("hyprland/startup")
+require("hyprland/monitors")
+require("hyprland/binds")
+require("hyprland/apps")
+
+hl.config({
+   general = {
+       gaps_in = 5,
+       gaps_out = 5,
+       border_size = 2,
+       col = {
+        active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
+        inactive_border = "rgba(595959aa)"
+       },
+       layout = "dwindle"
+   },
+   decoration = {
+    rounding = 10,
+    blur = {
+        enabled = true,
+        size = 7,
+        passes = 4,
+        input_methods = true,
+        popups = true,
+        new_optimizations = true
+    }
+   },
+   input = {
+    -- ime handles most of it
+    follow_mouse = 1,
+    sensitivity = 0,
+    touchpad = {
+        natural_scroll = false
+    }
+   },
+   debug = {
+    -- for gamescope (see https://github.com/ValveSoftware/gamescope/issues/1825)
+    full_cm_proto = true
+    -- disable_logs = false
+   },
+   dwindle = {
+    -- See https://wiki.hyprland.org/Configuring/Dwindle-Layout/ for more
+    preserve_split = true
+   },
+   xwayland = {
+    force_zero_scaling = true
+   },
+   cursor = {
+    no_hardware_cursors = true
+   }
+})
