@@ -1,6 +1,7 @@
 require("hyprland/startup")
 require("hyprland/monitors")
 require("hyprland/binds")
+require("hyprland/layers")
 require("hyprland/apps")
 
 hl.config({
