@@ -172,5 +172,5 @@ hl.workspace_rule({ workspace = "name:steam", no_rounding = true, no_border = tr
 hl.window_rule({
     match = { class = [[^(steam_app_.*)$]] },
     workspace = "name:steam",
-    monitor = "DP-1"
+    immediate = false
 })

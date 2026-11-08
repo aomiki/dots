@@ -1,16 +1,19 @@
 local mainMod = "SUPER"
 local secondMod = "SHIFT"
+local runapp = "runapp -e __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json -e VK_DRIVER_FILES=/usr/share/vulkan/icd.d/intel_icd.json -e __GLX_VENDOR_LIBRARY_NAME=mesa "
+local runappNv  = "runapp -e LIBVA_DRIVER_NAME=nvidia -e __NV_PRIME_RENDER_OFFLOAD=1 -e __VK_LAYER_NV_optimus=NVIDIA_only -e __GLX_VENDOR_LIBRARY_NAME=nvidia "
 
 local function keys(...)
     return table.concat({ ... }, " + ")
 end
 
 
-hl.bind(keys(mainMod, "Return"), hl.dsp.exec_cmd("runapp kitty --single-instance"))
-hl.bind(keys(mainMod, "Space"), hl.dsp.exec_cmd("runapp --slice background-graphical.slice -- fuzzel"))
+hl.bind(keys(mainMod, "Return"), hl.dsp.exec_cmd(runapp .. "kitty --single-instance"))
+hl.bind(keys(mainMod, "Space"), hl.dsp.exec_cmd(runapp .. "--slice background-graphical.slice -- fuzzel --override=main.launch-prefix='" .. runapp .. "' --override=main.message='run on Intel iGPU'"))
+hl.bind(keys(mainMod, "N"), hl.dsp.exec_cmd(runapp .. "--slice background-graphical.slice -- fuzzel --override=main.launch-prefix='" .. runappNv .. "' --override=main.message='run on NVIDIA GPU'"))
 hl.bind(keys(mainMod, secondMod, "Q"), hl.dsp.window.close())
 hl.bind(keys(mainMod, secondMod, "E"), hl.dsp.exec_cmd("loginctl lock-session"))
-hl.bind(keys(mainMod, secondMod, "Space"), hl.dsp.exec_cmd("runapp uuctl"))
+hl.bind(keys(mainMod, secondMod, "Space"), hl.dsp.exec_cmd(runapp .. "uuctl"))
 
 hl.bind(keys(mainMod, "V"), hl.dsp.window.float({ action = "toggle" }))
 hl.bind(keys(mainMod, "F"), hl.dsp.window.fullscreen())
@@ -43,6 +46,7 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl pause"))
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
 
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl --device=intel_backlight set 5%-"))
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl --device=intel_backlight set +5%"))
-hl.bind("Print", hl.dsp.exec_cmd("runapp hyprshot -m region --clipboard-only"))
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(runapp .. "brightnessctl --device=intel_backlight set 5%-"))
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(runapp .. "brightnessctl --device=intel_backlight set +5%"))
+--hl.bind("Print", hl.dsp.exec_cmd("runapp hyprshot -m region --clipboard-only"))
+hl.bind("Print", hl.dsp.exec_cmd("hyprshot --silent -m eDP-1 -m output --output-folder /home/aomiki/Pictures/Screenshots"))

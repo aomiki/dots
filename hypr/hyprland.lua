@@ -3,12 +3,14 @@ require("hyprland/monitors")
 require("hyprland/binds")
 require("hyprland/layers")
 require("hyprland/apps")
+require("hyprland/anims")
 
 hl.config({
    general = {
        gaps_in = 5,
        gaps_out = 5,
        border_size = 2,
+       allow_tearing = true,
        col = {
         active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
         inactive_border = "rgba(595959aa)"
@@ -22,8 +24,7 @@ hl.config({
         size = 7,
         passes = 4,
         input_methods = true,
-        popups = true,
-        new_optimizations = true
+        popups = true
     }
    },
    input = {
