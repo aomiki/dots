@@ -6,4 +6,4 @@ hl.config({
     }
 })
 
-hl.exec_cmd("hyprlock --immediate --immediate-render & hyprctl dispatch exit & ~/.hyprlandrc")
+hl.exec_cmd("hyprlock --immediate --immediate-render & hyprctl dispatch 'hl.dsp.exit()' & ~/.hyprlandrc")

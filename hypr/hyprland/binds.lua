@@ -1,7 +1,7 @@
 local mainMod = "SUPER"
 local secondMod = "SHIFT"
 local runapp = "runapp -e __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json -e VK_DRIVER_FILES=/usr/share/vulkan/icd.d/intel_icd.json -e __GLX_VENDOR_LIBRARY_NAME=mesa "
-local runappNv  = "runapp -e LIBVA_DRIVER_NAME=nvidia -e __NV_PRIME_RENDER_OFFLOAD=1 -e __VK_LAYER_NV_optimus=NVIDIA_only -e __GLX_VENDOR_LIBRARY_NAME=nvidia "
+local runappNv  = "runapp -e __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json -e VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.json -e LIBVA_DRIVER_NAME=nvidia -e __NV_PRIME_RENDER_OFFLOAD=1 -e __VK_LAYER_NV_optimus=NVIDIA_only -e __GLX_VENDOR_LIBRARY_NAME=nvidia "
 
 local function keys(...)
     return table.concat({ ... }, " + ")
@@ -16,7 +16,7 @@ hl.bind(keys(mainMod, secondMod, "E"), hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind(keys(mainMod, secondMod, "Space"), hl.dsp.exec_cmd(runapp .. "uuctl"))
 
 hl.bind(keys(mainMod, "V"), hl.dsp.window.float({ action = "toggle" }))
-hl.bind(keys(mainMod, "F"), hl.dsp.window.fullscreen())
+hl.bind(keys(mainMod, "F"), hl.dsp.window.fullscreen_state({ internal = 2, client = 0, action = "toggle" }))
 
 -- switch workspaces
 for i = 1,9,1

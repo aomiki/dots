@@ -21,10 +21,14 @@ hl.config({
     rounding = 10,
     blur = {
         enabled = true,
-        size = 7,
+        size = 2,
         passes = 4,
         input_methods = true,
-        popups = true
+        popups = true,
+        xray = true,
+        vibrancy = 0.45,
+        vibrancy_darkness = 0.5,
+        noise = 0.015
     }
    },
    input = {

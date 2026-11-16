@@ -1,7 +1,7 @@
 hl.window_rule({
     name = 'UE',
     match = { class = "UnrealEditor", title = [[\w*]] },
-    suppress_event = "active",
+    suppress_event = "activate",
     no_max_size = true,
     min_size = { 450, 130 },
     no_initial_focus = true,
