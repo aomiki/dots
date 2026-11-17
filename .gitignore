@@ -15,4 +15,6 @@
 !systemd/.gitignore
 !fuzzel
 !fuzzel/.gitignore
+!kitty
+!kitty/**/*
 
