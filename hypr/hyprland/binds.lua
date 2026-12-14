@@ -34,6 +34,8 @@ end
 -- scroll through workspaces
 hl.bind(keys(mainMod, "mouse_down"), hl.dsp.focus({workspace = "e+1"}), { mouse = true })
 hl.bind(keys(mainMod, "mouse_up"), hl.dsp.focus({workspace = "e-1"}), { mouse = true })
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+hl.gesture({ fingers = 4, direction = "horizontal", action = "workspace" })
 
 hl.bind(keys(mainMod, "mouse:272"), hl.dsp.window.drag(), { mouse = true })    -- ALT + LMB: Move a window
 hl.bind(keys(mainMod, "mouse:273"), hl.dsp.window.resize(), { mouse = true })  -- ALT + RMB: Resize a window
