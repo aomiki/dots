@@ -15,11 +15,11 @@ hl.monitor({
 -- home setup
 --hl.monitor({ output = "DP-5", mode = "2560x1440@165.00Hz", position = "1600x0", scale = 1, bitdepth = 10 })
 hl.monitor({ output = "DP-1", mode = "2560x1440@165.00Hz", position = "1600x0", scale = 1, bitdepth = 10 })
---hl.monitor({ output = "HDMI-A-2", mode = "1920x1080@74.97Hz", position = "4160x0", scale = 1, bitdepth = 8, cm = "srgb" })
+hl.monitor({ output = "HDMI-A-2", mode = "1920x1080@74.97Hz", position = "4160x0", scale = 1, bitdepth = 8, cm = "srgb", transform = 1 })
 
 hl.config({
     render = {
-        cm_auto_hdr = false,
+        cm_auto_hdr = 1,
         direct_scanout = 0
     },
     quirks = {

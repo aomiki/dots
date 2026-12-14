@@ -17,6 +17,7 @@ hl.bind(keys(mainMod, secondMod, "Space"), hl.dsp.exec_cmd(runapp .. "uuctl"))
 
 hl.bind(keys(mainMod, "V"), hl.dsp.window.float({ action = "toggle" }))
 hl.bind(keys(mainMod, "F"), hl.dsp.window.fullscreen_state({ internal = 2, client = 0, action = "toggle" }))
+hl.bind(keys(mainMod, "P"), hl.dsp.window.pseudo({ action = "toggle" }))
 
 -- switch workspaces
 for i = 1,9,1
@@ -48,5 +49,7 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
 
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(runapp .. "brightnessctl --device=intel_backlight set 5%-"))
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(runapp .. "brightnessctl --device=intel_backlight set +5%"))
---hl.bind("Print", hl.dsp.exec_cmd("runapp hyprshot -m region --clipboard-only"))
-hl.bind("Print", hl.dsp.exec_cmd("hyprshot --silent -m eDP-1 -m output --output-folder /home/aomiki/Pictures/Screenshots"))
+
+hl.bind("Print", hl.dsp.exec_cmd("runapp hyprshot -m window --clipboard-only"))
+hl.bind("SUPER + ALT + D", hl.dsp.exec_cmd("runapp /usr/lib/hyprwhspr/config/hyprland/hyprwhspr-tray.sh record"), { description = "Speech-to-text" })
+hl.bind("XF86Eject", hl.dsp.exec_cmd("runapp /usr/lib/hyprwhspr/config/hyprland/hyprwhspr-tray.sh record"), { description = "Speech-to-text" })

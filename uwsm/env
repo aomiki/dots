@@ -26,3 +26,6 @@ export ANKI_WAYLAND=1
 export OBSIDIAN_USE_WAYLAND=1
 export FC_LANG=und
 export TERMINAL='kitty --single-instance'
+
+export PATH="$HOME/.local/bin:$PATH"
+
